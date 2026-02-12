@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-md text-center">
+      <a class="navbar-brand" href="/">CRUD MINI PROJECT</a>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-4">
+        <h2 class="text-white bg-dark text-center p-3">
+          Update Teacher's details
+        </h2>
+        <br />
+
+        <form action="/update/{{d.id}}" method="post">
+          {% csrf_token %}
+          <div class="from-group">
+            <input type="text" class="form-control" placeholder="Enter the Teacher Name" name="name" value={{d.name}}
+              required />
+          </div>
+          <div class="from-group">
+            <input type="email" class="form-control" placeholder="Enter the Email" name="email_id"
+              value={{d.email_id}} required />
+          </div>
+          <div class="from-group">
+            <input type="text" class="form-control" placeholder="Enter City Name" name="city" value={{d.city}}
+              required />
+          </div>
+          <div class="from-group">
+            <input type="number" class="form-control" placeholder="Enter Contact No." name="contact_no" value={{d.contact_no}}
+              required />
+          </div>
+      </div>
+      <br />
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-success" type="submit">Update</button>
+      </div>
+      </form>
+    </div>
+  </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-md text-center">
+      <a class="navbar-brand" href="/">CRUD MINI PROJECT</a>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-4">
+        <h2 class="text-white bg-dark text-center p-3">
+          Insert Teacher's details
+        </h2>
+        <br />
+        <form action="/insert" method="post">
+          {% csrf_token %}
+          <div class="from-group">
+            <input type="text" class="form-control" placeholder="Enter the Teacher Name" name="name" required />
+          </div>
+          <div class="from-group">
+            <input type="email" class="form-control" placeholder="Enter the Teacher Email" name="email_id" required />
+          </div>
+           <div class="from-group">
+            <input type="text" class="form-control" placeholder="Enter City Name" name="city" required />
+          </div>
+           <div class="from-group">
+            <input type="number" class="form-control" placeholder="Enter Contact No." name="contact_no" required />
+          </div>
+      </div>
+      <br />
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-success" type="submit">Submit</button>
+      </div>
+      </form>
+    </div>
+
+    <div class="col-md-8">
+      <h2 calss="text-center text-white bg-dark p-3">Teacher's Details</h2>
+      {% for message in messages %}
+      <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+        <strong>{{message}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="close"></botton>
+      </div>
+      {% endfor %}
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">City</th>
+            <th scope="col">Contact</th>
+            <th scope="col">Edit</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in obj %}
+          <tr scope="row">{{d.id}}</th>
+            <td>{{d.name}}</td>
+            <td>{{d.email_id}}</td>
+            <td>{{d.city}}</td>
+            <td>{{d.contact_no}}</td>
+            <td><a type="button" href="/update/{{d.id}}" class="btn btn-outline-primary">Edit</a></td>
+            <td><a type="button" href="/delete/{{d.id}}" class="btn btn-outline-danger">Delete</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+</body>
+
+</html>
